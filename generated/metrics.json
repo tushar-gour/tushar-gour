@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T15:40:44.091361+00:00",
+  "generatedAt": "2026-11-30T16:59:33.330678+00:00",
   "user": "tushar-gour",
   "repositories": {
     "total": 102,
@@ -8,13 +8,13 @@
     "visibility": "PUBLIC + PRIVATE",
     "source": "authenticated_owner_repository_listing",
     "verifiedAt": "2026-11-30T16:58:53.468Z",
-    "fresh": true
+    "fresh": false
   },
   "contributions": {
-    "total365": 3366,
-    "activeDays": 239,
+    "total365": 3371,
+    "activeDays": 240,
     "peakWeek": 227,
-    "currentWeek": 5,
+    "currentWeek": 10,
     "weeklyPulse": [
       29,
       7,
@@ -67,7 +67,7 @@
       0,
       13,
       74,
-      5
+      10
     ],
     "activeWeeks": 50
   },
@@ -87,7 +87,7 @@
       {
         "language": "C++",
         "bytes": 187921,
-        "percentage": 3
+        "percentage": 3.0
       },
       {
         "language": "Kotlin",
