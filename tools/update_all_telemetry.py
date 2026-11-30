@@ -267,7 +267,7 @@ def build_pulse_svg(contrib_data: dict, repositories: dict, is_dark=True):
     step = max(50, ((peak + 249) // 250) * 50)
     y_max = 5 * step
     parts = [card(438, "ENGINEERING ACTIVITY", "365-DAY SNAPSHOT", p)]
-    repo_label = "Repositories (public + private)" if repositories.get("fresh") else "Repositories (cached total)"
+    repo_label = "Total Repositories"
     for x, value, label in [(36, f'{repositories["total"]:,}', repo_label), (310, f'{contrib_data["total"]:,}', "Contributions"), (580, contrib_data["active_days"], "Active days"), (850, active_weeks, "Active weeks / 52")]:
         parts.extend([text(x,132,value,36,600,p["fg"]), text(x,157,label,15,400,p["muted"])])
     parts.extend([line(292,94,292,170,p),line(562,94,562,170,p),line(832,94,832,170,p),line(36,184,1084,184,p)])
