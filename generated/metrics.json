@@ -2,13 +2,13 @@
   "generatedAt": "2026-11-30T15:40:44.091361+00:00",
   "user": "tushar-gour",
   "repositories": {
-    "total": 100,
-    "public": 49,
+    "total": 102,
+    "public": 51,
     "private": 51,
     "visibility": "PUBLIC + PRIVATE",
     "source": "authenticated_owner_repository_listing",
-    "verifiedAt": "2026-11-24T08:38:18.810Z",
-    "fresh": false
+    "verifiedAt": "2026-11-30T16:58:53.468Z",
+    "fresh": true
   },
   "contributions": {
     "total365": 3366,
@@ -87,7 +87,7 @@
       {
         "language": "C++",
         "bytes": 187921,
-        "percentage": 3.0
+        "percentage": 3
       },
       {
         "language": "Kotlin",
