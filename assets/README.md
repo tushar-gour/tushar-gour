@@ -28,6 +28,6 @@ Only active artwork and generator inputs are retained in the working tree.
 
 The shared `tools/profile_design.py` module defines the 1120-unit card system, serif heading, semantic palette and common padding.
 
-Repository totals: add an owner-authorized classic PAT with `repo` scope as the Actions secret `PROFILE_READ_TOKEN`. The pipeline reads the authenticated owner's public/private totals. Without this secret (or on error), it keeps the last verified count and explicitly labels it as such. Never commit the token to the repository.
+Repository totals: add an owner-authorized classic PAT with **only `read:user` scope** (or an existing token with `user` scope) as the Actions secret `PROFILE_READ_TOKEN`. The pipeline reads `public_repos` and `owned_private_repos` from GitHub's authenticated `/user` endpoint and validates the account identity. Without a valid secret, it keeps the last verified total and marks the activity card `Repositories (cached total)`; it never silently replaces the total with public-only data. The two-hour schedule and manual workflow dispatch refresh both themes. Never commit the token to the repository.
 
 Language footprint uses an adjusted public-repository estimate: the TypeScript display bucket is the larger of aggregate JavaScript and TypeScript bytes, not their sum. This is a heuristic to reduce possible compiled-JavaScript duplication, not an exact source-code measurement. All other language byte counts remain unchanged and percentages are normalized against the adjusted total. The manifest retains both raw byte totals.
