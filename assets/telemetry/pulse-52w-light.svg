@@ -4,7 +4,7 @@
   <text x="56" y="49" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="700" fill="#28231E">ENGINEERING ACTIVITY</text>
   <text x="1084" y="47" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="500" fill="#695C4E" letter-spacing="0.5">365-DAY SNAPSHOT</text>
   <line x1="36" y1="74" x2="1084" y2="74" stroke="#C8B7A3" stroke-width="1.2"/>
-  <text x="36" y="132" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="600" fill="#28231E" text-anchor="start">100</text>
+  <text x="36" y="132" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="600" fill="#28231E" text-anchor="start">102</text>
   <text x="36" y="157" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#695C4E" text-anchor="start">Repositories (public + private)</text>
   <text x="310" y="132" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="600" fill="#28231E" text-anchor="start">3,366</text>
   <text x="310" y="157" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#695C4E" text-anchor="start">Contributions</text>
