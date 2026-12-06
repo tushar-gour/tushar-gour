@@ -8,9 +8,9 @@
   <text x="36" y="157" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#695C4E" text-anchor="start">Total Repositories</text>
   <text x="310" y="132" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="600" fill="#28231E" text-anchor="start">3,393</text>
   <text x="310" y="157" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#695C4E" text-anchor="start">Contributions</text>
-  <text x="580" y="132" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="600" fill="#28231E" text-anchor="start">243</text>
+  <text x="580" y="132" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="600" fill="#28231E" text-anchor="start">240</text>
   <text x="580" y="157" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#695C4E" text-anchor="start">Active days</text>
-  <text x="850" y="132" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="600" fill="#28231E" text-anchor="start">50</text>
+  <text x="850" y="132" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="600" fill="#28231E" text-anchor="start">49</text>
   <text x="850" y="157" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#695C4E" text-anchor="start">Active weeks / 52</text>
   <line x1="292" y1="94" x2="292" y2="170" stroke="#C8B7A3" stroke-width="1.2"/>
   <line x1="562" y1="94" x2="562" y2="170" stroke="#C8B7A3" stroke-width="1.2"/>
@@ -28,56 +28,55 @@
   <text x="64" y="250.40" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#695C4E" text-anchor="end">200</text>
   <line x1="78" y1="209.00" x2="1084" y2="209.00" stroke="#C8B7A3" stroke-width="1.2"/>
   <text x="64" y="214.00" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#695C4E" text-anchor="end">250</text>
-  <rect x="80.47" y="369.89" width="14.4" height="21.11" rx="2.50" fill="#9A8066"><title>Week 1: 29 contributions</title></rect>
-  <rect x="99.82" y="385.90" width="14.4" height="5.10" rx="2.50" fill="#9A8066"><title>Week 2: 7 contributions</title></rect>
-  <rect x="119.17" y="374.26" width="14.4" height="16.74" rx="2.50" fill="#9A8066"><title>Week 3: 23 contributions</title></rect>
-  <rect x="138.51" y="356.78" width="14.4" height="34.22" rx="2.50" fill="#9A8066"><title>Week 4: 47 contributions</title></rect>
-  <rect x="157.86" y="385.90" width="14.4" height="5.10" rx="2.50" fill="#9A8066"><title>Week 5: 7 contributions</title></rect>
-  <rect x="177.20" y="387.36" width="14.4" height="3.64" rx="1.82" fill="#9A8066"><title>Week 6: 5 contributions</title></rect>
-  <rect x="196.55" y="369.16" width="14.4" height="21.84" rx="2.50" fill="#9A8066"><title>Week 7: 30 contributions</title></rect>
-  <rect x="215.90" y="388.09" width="14.4" height="2.91" rx="1.46" fill="#9A8066"><title>Week 8: 4 contributions</title></rect>
-  <rect x="235.24" y="385.90" width="14.4" height="5.10" rx="2.50" fill="#9A8066"><title>Week 9: 7 contributions</title></rect>
-  <rect x="254.59" y="320.38" width="14.4" height="70.62" rx="2.50" fill="#9A8066"><title>Week 10: 97 contributions</title></rect>
-  <rect x="273.93" y="294.18" width="14.4" height="96.82" rx="2.50" fill="#995617"><title>Week 11: 133 contributions</title></rect>
-  <rect x="293.28" y="296.36" width="14.4" height="94.64" rx="2.50" fill="#9A8066"><title>Week 12: 130 contributions</title></rect>
-  <rect x="312.63" y="363.34" width="14.4" height="27.66" rx="2.50" fill="#9A8066"><title>Week 13: 38 contributions</title></rect>
-  <rect x="331.97" y="306.55" width="14.4" height="84.45" rx="2.50" fill="#9A8066"><title>Week 14: 116 contributions</title></rect>
-  <rect x="351.32" y="318.93" width="14.4" height="72.07" rx="2.50" fill="#9A8066"><title>Week 15: 99 contributions</title></rect>
-  <rect x="370.67" y="344.41" width="14.4" height="46.59" rx="2.50" fill="#9A8066"><title>Week 16: 64 contributions</title></rect>
-  <rect x="390.01" y="324.02" width="14.4" height="66.98" rx="2.50" fill="#9A8066"><title>Week 17: 92 contributions</title></rect>
-  <rect x="409.36" y="316.02" width="14.4" height="74.98" rx="2.50" fill="#9A8066"><title>Week 18: 103 contributions</title></rect>
-  <rect x="428.70" y="374.26" width="14.4" height="16.74" rx="2.50" fill="#9A8066"><title>Week 19: 23 contributions</title></rect>
-  <rect x="448.05" y="372.07" width="14.4" height="18.93" rx="2.50" fill="#9A8066"><title>Week 20: 26 contributions</title></rect>
-  <rect x="467.40" y="368.43" width="14.4" height="22.57" rx="2.50" fill="#9A8066"><title>Week 21: 31 contributions</title></rect>
-  <rect x="486.74" y="316.74" width="14.4" height="74.26" rx="2.50" fill="#9A8066"><title>Week 22: 102 contributions</title></rect>
-  <rect x="506.09" y="340.04" width="14.4" height="50.96" rx="2.50" fill="#9A8066"><title>Week 23: 70 contributions</title></rect>
-  <rect x="525.43" y="285.44" width="14.4" height="105.56" rx="2.50" fill="#995617"><title>Week 24: 145 contributions</title></rect>
-  <rect x="544.78" y="313.10" width="14.4" height="77.90" rx="2.50" fill="#9A8066"><title>Week 25: 107 contributions</title></rect>
-  <rect x="564.13" y="310.19" width="14.4" height="80.81" rx="2.50" fill="#9A8066"><title>Week 26: 111 contributions</title></rect>
-  <rect x="583.47" y="295.63" width="14.4" height="95.37" rx="2.50" fill="#995617"><title>Week 27: 131 contributions</title></rect>
-  <rect x="602.82" y="225.74" width="14.4" height="165.26" rx="2.50" fill="#995617"><title>Week 28: 227 contributions</title></rect>
-  <rect x="622.17" y="299.27" width="14.4" height="91.73" rx="2.50" fill="#9A8066"><title>Week 29: 126 contributions</title></rect>
-  <rect x="641.51" y="293.45" width="14.4" height="97.55" rx="2.50" fill="#995617"><title>Week 30: 134 contributions</title></rect>
-  <rect x="660.86" y="297.82" width="14.4" height="93.18" rx="2.50" fill="#9A8066"><title>Week 31: 128 contributions</title></rect>
-  <rect x="680.20" y="360.42" width="14.4" height="30.58" rx="2.50" fill="#9A8066"><title>Week 32: 42 contributions</title></rect>
-  <rect x="699.55" y="265.78" width="14.4" height="125.22" rx="2.50" fill="#995617"><title>Week 33: 172 contributions</title></rect>
-  <rect x="718.90" y="356.78" width="14.4" height="34.22" rx="2.50" fill="#9A8066"><title>Week 34: 47 contributions</title></rect>
-  <rect x="738.24" y="314.56" width="14.4" height="76.44" rx="2.50" fill="#9A8066"><title>Week 35: 105 contributions</title></rect>
-  <rect x="757.59" y="309.46" width="14.4" height="81.54" rx="2.50" fill="#9A8066"><title>Week 36: 112 contributions</title></rect>
-  <rect x="776.93" y="266.51" width="14.4" height="124.49" rx="2.50" fill="#995617"><title>Week 37: 171 contributions</title></rect>
-  <rect x="796.28" y="321.11" width="14.4" height="69.89" rx="2.50" fill="#9A8066"><title>Week 38: 96 contributions</title></rect>
-  <rect x="815.63" y="350.23" width="14.4" height="40.77" rx="2.50" fill="#9A8066"><title>Week 39: 56 contributions</title></rect>
-  <rect x="834.97" y="388.09" width="14.4" height="2.91" rx="1.46" fill="#9A8066"><title>Week 40: 4 contributions</title></rect>
-  <rect x="854.32" y="377.90" width="14.4" height="13.10" rx="2.50" fill="#9A8066"><title>Week 41: 18 contributions</title></rect>
-  <rect x="893.01" y="385.18" width="14.4" height="5.82" rx="2.50" fill="#9A8066"><title>Week 43: 8 contributions</title></rect>
-  <rect x="912.36" y="385.90" width="14.4" height="5.10" rx="2.50" fill="#9A8066"><title>Week 44: 7 contributions</title></rect>
-  <rect x="931.70" y="387.36" width="14.4" height="3.64" rx="1.82" fill="#9A8066"><title>Week 45: 5 contributions</title></rect>
-  <rect x="951.05" y="373.53" width="14.4" height="17.47" rx="2.50" fill="#9A8066"><title>Week 46: 24 contributions</title></rect>
-  <rect x="970.40" y="388.09" width="14.4" height="2.91" rx="1.46" fill="#9A8066"><title>Week 47: 4 contributions</title></rect>
-  <rect x="989.74" y="385.18" width="14.4" height="5.82" rx="2.50" fill="#9A8066"><title>Week 48: 8 contributions</title></rect>
-  <rect x="1028.43" y="381.54" width="14.4" height="9.46" rx="2.50" fill="#9A8066"><title>Week 50: 13 contributions</title></rect>
-  <rect x="1047.78" y="337.13" width="14.4" height="53.87" rx="2.50" fill="#9A8066"><title>Week 51: 74 contributions</title></rect>
-  <rect x="1067.13" y="367.70" width="14.4" height="23.30" rx="2.50" fill="#9A8066"><title>Week 52: 32 contributions</title></rect>
+  <rect x="80.47" y="385.90" width="14.4" height="5.10" rx="2.50" fill="#9A8066"><title>Week 1: 7 contributions</title></rect>
+  <rect x="99.82" y="374.26" width="14.4" height="16.74" rx="2.50" fill="#9A8066"><title>Week 2: 23 contributions</title></rect>
+  <rect x="119.17" y="356.78" width="14.4" height="34.22" rx="2.50" fill="#9A8066"><title>Week 3: 47 contributions</title></rect>
+  <rect x="138.51" y="385.90" width="14.4" height="5.10" rx="2.50" fill="#9A8066"><title>Week 4: 7 contributions</title></rect>
+  <rect x="157.86" y="387.36" width="14.4" height="3.64" rx="1.82" fill="#9A8066"><title>Week 5: 5 contributions</title></rect>
+  <rect x="177.20" y="369.16" width="14.4" height="21.84" rx="2.50" fill="#9A8066"><title>Week 6: 30 contributions</title></rect>
+  <rect x="196.55" y="388.09" width="14.4" height="2.91" rx="1.46" fill="#9A8066"><title>Week 7: 4 contributions</title></rect>
+  <rect x="215.90" y="385.90" width="14.4" height="5.10" rx="2.50" fill="#9A8066"><title>Week 8: 7 contributions</title></rect>
+  <rect x="235.24" y="320.38" width="14.4" height="70.62" rx="2.50" fill="#9A8066"><title>Week 9: 97 contributions</title></rect>
+  <rect x="254.59" y="294.18" width="14.4" height="96.82" rx="2.50" fill="#995617"><title>Week 10: 133 contributions</title></rect>
+  <rect x="273.93" y="296.36" width="14.4" height="94.64" rx="2.50" fill="#9A8066"><title>Week 11: 130 contributions</title></rect>
+  <rect x="293.28" y="363.34" width="14.4" height="27.66" rx="2.50" fill="#9A8066"><title>Week 12: 38 contributions</title></rect>
+  <rect x="312.63" y="306.55" width="14.4" height="84.45" rx="2.50" fill="#9A8066"><title>Week 13: 116 contributions</title></rect>
+  <rect x="331.97" y="318.93" width="14.4" height="72.07" rx="2.50" fill="#9A8066"><title>Week 14: 99 contributions</title></rect>
+  <rect x="351.32" y="344.41" width="14.4" height="46.59" rx="2.50" fill="#9A8066"><title>Week 15: 64 contributions</title></rect>
+  <rect x="370.67" y="324.02" width="14.4" height="66.98" rx="2.50" fill="#9A8066"><title>Week 16: 92 contributions</title></rect>
+  <rect x="390.01" y="316.02" width="14.4" height="74.98" rx="2.50" fill="#9A8066"><title>Week 17: 103 contributions</title></rect>
+  <rect x="409.36" y="374.26" width="14.4" height="16.74" rx="2.50" fill="#9A8066"><title>Week 18: 23 contributions</title></rect>
+  <rect x="428.70" y="372.07" width="14.4" height="18.93" rx="2.50" fill="#9A8066"><title>Week 19: 26 contributions</title></rect>
+  <rect x="448.05" y="368.43" width="14.4" height="22.57" rx="2.50" fill="#9A8066"><title>Week 20: 31 contributions</title></rect>
+  <rect x="467.40" y="316.74" width="14.4" height="74.26" rx="2.50" fill="#9A8066"><title>Week 21: 102 contributions</title></rect>
+  <rect x="486.74" y="340.04" width="14.4" height="50.96" rx="2.50" fill="#9A8066"><title>Week 22: 70 contributions</title></rect>
+  <rect x="506.09" y="285.44" width="14.4" height="105.56" rx="2.50" fill="#995617"><title>Week 23: 145 contributions</title></rect>
+  <rect x="525.43" y="313.10" width="14.4" height="77.90" rx="2.50" fill="#9A8066"><title>Week 24: 107 contributions</title></rect>
+  <rect x="544.78" y="310.19" width="14.4" height="80.81" rx="2.50" fill="#9A8066"><title>Week 25: 111 contributions</title></rect>
+  <rect x="564.13" y="295.63" width="14.4" height="95.37" rx="2.50" fill="#995617"><title>Week 26: 131 contributions</title></rect>
+  <rect x="583.47" y="225.74" width="14.4" height="165.26" rx="2.50" fill="#995617"><title>Week 27: 227 contributions</title></rect>
+  <rect x="602.82" y="299.27" width="14.4" height="91.73" rx="2.50" fill="#9A8066"><title>Week 28: 126 contributions</title></rect>
+  <rect x="622.17" y="293.45" width="14.4" height="97.55" rx="2.50" fill="#995617"><title>Week 29: 134 contributions</title></rect>
+  <rect x="641.51" y="297.82" width="14.4" height="93.18" rx="2.50" fill="#9A8066"><title>Week 30: 128 contributions</title></rect>
+  <rect x="660.86" y="360.42" width="14.4" height="30.58" rx="2.50" fill="#9A8066"><title>Week 31: 42 contributions</title></rect>
+  <rect x="680.20" y="265.78" width="14.4" height="125.22" rx="2.50" fill="#995617"><title>Week 32: 172 contributions</title></rect>
+  <rect x="699.55" y="356.78" width="14.4" height="34.22" rx="2.50" fill="#9A8066"><title>Week 33: 47 contributions</title></rect>
+  <rect x="718.90" y="314.56" width="14.4" height="76.44" rx="2.50" fill="#9A8066"><title>Week 34: 105 contributions</title></rect>
+  <rect x="738.24" y="309.46" width="14.4" height="81.54" rx="2.50" fill="#9A8066"><title>Week 35: 112 contributions</title></rect>
+  <rect x="757.59" y="266.51" width="14.4" height="124.49" rx="2.50" fill="#995617"><title>Week 36: 171 contributions</title></rect>
+  <rect x="776.93" y="321.11" width="14.4" height="69.89" rx="2.50" fill="#9A8066"><title>Week 37: 96 contributions</title></rect>
+  <rect x="796.28" y="350.23" width="14.4" height="40.77" rx="2.50" fill="#9A8066"><title>Week 38: 56 contributions</title></rect>
+  <rect x="815.63" y="388.09" width="14.4" height="2.91" rx="1.46" fill="#9A8066"><title>Week 39: 4 contributions</title></rect>
+  <rect x="834.97" y="377.90" width="14.4" height="13.10" rx="2.50" fill="#9A8066"><title>Week 40: 18 contributions</title></rect>
+  <rect x="873.67" y="385.18" width="14.4" height="5.82" rx="2.50" fill="#9A8066"><title>Week 42: 8 contributions</title></rect>
+  <rect x="893.01" y="385.90" width="14.4" height="5.10" rx="2.50" fill="#9A8066"><title>Week 43: 7 contributions</title></rect>
+  <rect x="912.36" y="387.36" width="14.4" height="3.64" rx="1.82" fill="#9A8066"><title>Week 44: 5 contributions</title></rect>
+  <rect x="931.70" y="373.53" width="14.4" height="17.47" rx="2.50" fill="#9A8066"><title>Week 45: 24 contributions</title></rect>
+  <rect x="951.05" y="388.09" width="14.4" height="2.91" rx="1.46" fill="#9A8066"><title>Week 46: 4 contributions</title></rect>
+  <rect x="970.40" y="385.18" width="14.4" height="5.82" rx="2.50" fill="#9A8066"><title>Week 47: 8 contributions</title></rect>
+  <rect x="1009.09" y="381.54" width="14.4" height="9.46" rx="2.50" fill="#9A8066"><title>Week 49: 13 contributions</title></rect>
+  <rect x="1028.43" y="337.13" width="14.4" height="53.87" rx="2.50" fill="#9A8066"><title>Week 50: 74 contributions</title></rect>
+  <rect x="1047.78" y="367.70" width="14.4" height="23.30" rx="2.50" fill="#9A8066"><title>Week 51: 32 contributions</title></rect>
   <text x="78" y="414" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="500" fill="#695C4E" text-anchor="start">WEEK 01</text>
   <text x="1084" y="414" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="500" fill="#695C4E" text-anchor="end">WEEK 52</text>
 </svg>

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T20:40:33.074623+00:00",
+  "generatedAt": "2026-12-06T03:19:10.677256+00:00",
   "user": "tushar-gour",
   "repositories": {
     "total": 102,
@@ -12,11 +12,10 @@
   },
   "contributions": {
     "total365": 3393,
-    "activeDays": 243,
+    "activeDays": 240,
     "peakWeek": 227,
-    "currentWeek": 32,
+    "currentWeek": 0,
     "weeklyPulse": [
-      29,
       7,
       23,
       47,
@@ -67,9 +66,10 @@
       0,
       13,
       74,
-      32
+      32,
+      0
     ],
-    "activeWeeks": 50
+    "activeWeeks": 49
   },
   "languages": {
     "totalBytes": 6176500,
