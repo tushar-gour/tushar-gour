@@ -23,6 +23,7 @@ USERNAME = os.getenv("GITHUB_USER", "tushar-gour")
 TOKEN = os.getenv("GITHUB_TOKEN", "").strip()
 
 OWNER_TOKEN = os.getenv("PROFILE_READ_TOKEN", "").strip()
+READ_TOKEN = OWNER_TOKEN or TOKEN
 # ─────────────────────────────────────────────────────────────────────────────
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -42,8 +43,8 @@ def gh_api_request(url: str) -> dict | list:
     req = urllib.request.Request(url)
     req.add_header("User-Agent", f"{USERNAME}-telemetry-pipeline")
     req.add_header("Accept", "application/vnd.github.v3+json")
-    if TOKEN:
-        req.add_header("Authorization", f"Bearer {TOKEN}")
+    if READ_TOKEN:
+        req.add_header("Authorization", f"Bearer {READ_TOKEN}")
     try:
         with urllib.request.urlopen(req, timeout=15) as resp:
             return json.loads(resp.read().decode("utf-8"))
@@ -54,8 +55,8 @@ def gh_api_request(url: str) -> dict | list:
 def fetch_live_contributions() -> dict:
     """Fetch live 365-day contribution calendar."""
     print("Fetching live contribution calendar...")
-    # Primary: GraphQL if TOKEN exists
-    if TOKEN:
+    # Prefer the owner credential for the contribution calendar.
+    if READ_TOKEN:
         query = """
         query($login: String!) {
           user(login: $login) {
@@ -79,7 +80,8 @@ def fetch_live_contributions() -> dict:
         """
         req_data = json.dumps({"query": query, "variables": {"login": USERNAME}}).encode("utf-8")
         req = urllib.request.Request("https://api.github.com/graphql", data=req_data)
-        req.add_header("Authorization", f"Bearer {TOKEN}")
+        req.add_header("Authorization", f"Bearer {READ_TOKEN}")
+        req.add_header("Content-Type", "application/json")
         req.add_header("User-Agent", f"{USERNAME}-telemetry-pipeline")
         try:
             with urllib.request.urlopen(req, timeout=15) as resp:
@@ -108,7 +110,8 @@ def fetch_live_contributions() -> dict:
                     "peak_week": max(weekly_52),
                     "current_week": weekly_52[-1],
                     "weekly_52": weekly_52,
-                    "months": months
+                    "months": months,
+                    "source": "github_graphql"
                 }
         except Exception as e:
             print(f"GraphQL request failed ({e}), falling back to public feed.")
@@ -119,8 +122,10 @@ def fetch_live_contributions() -> dict:
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
         with urllib.request.urlopen(req, timeout=15) as resp:
             data = json.loads(resp.read().decode("utf-8"))
-            total_contribs = data.get("total", {}).get("lastYear", 0)
             contributions = data.get("contributions", [])
+            if not contributions or any(type(c.get("count")) is not int or c["count"] < 0 for c in contributions):
+                raise ValueError("Invalid public contribution calendar")
+            total_contribs = sum(c["count"] for c in contributions)
             active_days = sum(1 for c in contributions if c.get("count", 0) > 0)
             
             days_364 = contributions[-364:] if len(contributions) >= 364 else contributions
@@ -140,7 +145,8 @@ def fetch_live_contributions() -> dict:
                 "peak_week": max(weekly_52),
                 "current_week": weekly_52[-1],
                 "weekly_52": weekly_52,
-                "months": ["SEP", "OCT", "NOV", "DEC", "JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG"]
+                "months": [],
+                "source": "public_contribution_feed"
             }
     except Exception as e:
         raise RuntimeError("Contribution feeds unavailable; preserving the last published snapshot") from e
@@ -209,6 +215,9 @@ def summarize_language_bytes(lang_bytes):
         "rawJavaScriptBytes": js,
         "rawTypeScriptBytes": ts,
         "source": "public_repository_language_api",
+        "rawBreakdown": dict(sorted(lang_bytes.items(), key=lambda x: (-x[1], x[0]))),
+        "verifiedAt": datetime.now(timezone.utc).isoformat(),
+        "fresh": True,
     }
 
 
@@ -236,8 +245,8 @@ def fetch_live_languages() -> dict:
                 raise RuntimeError("Missing languages endpoint")
             # Request directly so an empty repository can be distinguished from API failure.
             req = urllib.request.Request(url, headers={"User-Agent": f"{USERNAME}-telemetry-pipeline", "Accept": "application/vnd.github+json"})
-            if TOKEN:
-                req.add_header("Authorization", f"Bearer {TOKEN}")
+            if READ_TOKEN:
+                req.add_header("Authorization", f"Bearer {READ_TOKEN}")
             with urllib.request.urlopen(req, timeout=15) as response:
                 data = json.loads(response.read().decode("utf-8"))
             if not isinstance(data, dict) or any(type(b) is not int or b < 0 for b in data.values()):
@@ -248,11 +257,11 @@ def fetch_live_languages() -> dict:
             time.sleep(0.04)
         return summarize_language_bytes(lang_bytes)
     except Exception as exc:
-        print(f"Language refresh unavailable; retaining last adjusted snapshot: {exc}", file=sys.stderr)
+        print(f"::warning::Language refresh unavailable; retaining last adjusted snapshot: {exc}", file=sys.stderr)
         previous = json.loads((GENERATED_DIR / "metrics.json").read_text(encoding="utf-8"))["languages"]
         if previous.get("method") != LANGUAGE_METHOD:
             raise RuntimeError("No adjusted language snapshot available") from exc
-        return previous
+        return {**previous, "fresh": False}
 
 # ─── SVG GENERATORS ───────────────────────────────────────────────────────────
 
@@ -266,8 +275,10 @@ def build_pulse_svg(contrib_data: dict, repositories: dict, is_dark=True):
     active_weeks = sum(n>0 for n in weeks)
     step = max(50, ((peak + 249) // 250) * 50)
     y_max = 5 * step
+    source = contrib_data.get("source", "unknown")
     parts = [card(438, "ENGINEERING ACTIVITY", "365-DAY SNAPSHOT", p)]
-    repo_label = "Total Repositories"
+    parts.append(f"<desc>Repository count verified at {repositories.get('verifiedAt', 'unknown')}; contribution source: {source}.</desc>")
+    repo_label = "Total Repositories" if repositories.get("fresh") else "Repositories (cached)"
     for x, value, label in [(36, f'{repositories["total"]:,}', repo_label), (310, f'{contrib_data["total"]:,}', "Contributions"), (580, contrib_data["active_days"], "Active days"), (850, active_weeks, "Active weeks / 52")]:
         parts.extend([text(x,132,value,36,600,p["fg"]), text(x,157,label,15,400,p["muted"])])
     parts.extend([line(292,94,292,170,p),line(562,94,562,170,p),line(832,94,832,170,p),line(36,184,1084,184,p)])
@@ -284,11 +295,12 @@ def build_pulse_svg(contrib_data: dict, repositories: dict, is_dark=True):
     parts.extend([text(78,414,"WEEK 01",14,500,p["muted"]),text(1084,414,"WEEK 52",14,500,p["muted"],"end"),"</svg>\n"])
     return "\n".join(parts)
 
-def build_spectrum_svg(languages: list, is_dark=True):
+def build_spectrum_svg(languages: list, is_dark=True, fresh=True):
     p = palette(is_dark)
     total = sum(l["bytes"] for l in languages)
     rows = (len(languages)+1)//2
-    parts = [card(166+rows*76,"LANGUAGE FOOTPRINT","ADJUSTED CODE VOLUME · MAX(JS, TS)",p)]
+    meta = "PUBLIC CODE · MAX(JS, TS)" if fresh else "CACHED PUBLIC CODE · MAX(JS, TS)"
+    parts = [card(166+rows*76,"LANGUAGE FOOTPRINT",meta,p)]
     parts.append("<desc>JavaScript and TypeScript share a single TypeScript bucket equal to the larger raw byte total, not their sum. Other languages retain their original counts. This is a display heuristic.</desc>")
     x = 36
     usable = 1048-4*max(0,len(languages)-1)
@@ -334,8 +346,8 @@ def main():
     print("Generated pulse-52w-dark.svg & pulse-52w-light.svg")
 
     # 3. Generate Language Footprint Spectrum SVGs
-    spec_dark = build_spectrum_svg(languages, is_dark=True)
-    spec_light = build_spectrum_svg(languages, is_dark=False)
+    spec_dark = build_spectrum_svg(languages, is_dark=True, fresh=language_snapshot.get("fresh", False))
+    spec_light = build_spectrum_svg(languages, is_dark=False, fresh=language_snapshot.get("fresh", False))
 
     (ASSETS_DIR / "domain-spectrum-dark.svg").write_text(spec_dark, encoding="utf-8")
     (ASSETS_DIR / "domain-spectrum-light.svg").write_text(spec_light, encoding="utf-8")
@@ -347,6 +359,7 @@ def main():
         "user": USERNAME,
         "repositories": repositories,
         "contributions": {
+            "source": contrib_data.get("source"),
             "total365": total_contribs,
             "activeDays": active_days,
             "peakWeek": peak_week,
@@ -356,7 +369,17 @@ def main():
         },
         "languages": language_snapshot
     }
-    (GENERATED_DIR / "metrics.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    # Avoid a commit on every scheduled run when the data is unchanged.
+    target = GENERATED_DIR / "metrics.json"
+    def comparable(obj):
+        return {k: comparable(v) for k, v in obj.items() if k not in {"generatedAt", "verifiedAt"}} if isinstance(obj, dict) else obj
+    if target.exists():
+        previous = json.loads(target.read_text(encoding="utf-8"))
+        age = datetime.now(timezone.utc) - datetime.fromisoformat(previous["generatedAt"])
+        if comparable(previous) == comparable(manifest) and age < timedelta(hours=24):
+            print("Telemetry unchanged; retaining published manifest.")
+            return
+    target.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     print("Saved generated/metrics.json manifest.")
     print("=== Telemetry pipeline finished successfully. ===")
 
