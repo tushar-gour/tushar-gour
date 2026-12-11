@@ -60,6 +60,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PROFILE_READ_TOKEN: ${{ secrets.PROFILE_READ_TOKEN }}
+          PROFILE_LANGUAGE_TOKEN: ${{ secrets.PROFILE_LANGUAGE_TOKEN }}
           GITHUB_USER: ${{ github.repository_owner }}
         run: |
           python -m py_compile tools/update_all_telemetry.py
