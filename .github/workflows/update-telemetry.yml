@@ -2,8 +2,8 @@ name: Automated Profile Telemetry Refresh
 
 on:
   schedule:
-    # Refresh every two hours; scheduled runs are not guaranteed to start exactly on time
-    - cron: '17 */2 * * *'
+    # Refresh four times per hour; GitHub may delay scheduled runs.
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
   push:
     branches:
@@ -19,9 +19,14 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: profile-telemetry-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   update-telemetry:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -47,6 +52,7 @@ jobs:
           git add assets/identity/hero-gold.png assets/identity/hero-gold-light.png assets/skills/ README.md
           if ! git diff --staged --quiet; then
             git commit -m "Apply generated light-mode hero"
+            git pull --rebase origin main
             git push origin main
           fi
 
@@ -56,6 +62,7 @@ jobs:
           PROFILE_READ_TOKEN: ${{ secrets.PROFILE_READ_TOKEN }}
           GITHUB_USER: ${{ github.repository_owner }}
         run: |
+          python -m py_compile tools/update_all_telemetry.py
           python tools/update_all_telemetry.py
 
       - name: Commit and Push Updated Telemetry SVGs
@@ -67,5 +74,6 @@ jobs:
             echo "No telemetry changes to commit."
           else
             git commit -m "chore(telemetry): auto-update live contribution pulse and language footprint [skip ci]"
+            git pull --rebase origin main
             git push origin main
           fi
