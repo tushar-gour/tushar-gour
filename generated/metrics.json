@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T05:58:15.366360+00:00",
+  "generatedAt": "2026-12-11T06:40:50.774716+00:00",
   "user": "tushar-gour",
   "repositories": {
     "total": 102,
@@ -11,10 +11,11 @@
     "fresh": false
   },
   "contributions": {
-    "total365": 3449,
-    "activeDays": 244,
+    "source": "github_graphql",
+    "total365": 3457,
+    "activeDays": 245,
     "peakWeek": 227,
-    "currentWeek": 59,
+    "currentWeek": 67,
     "weeklyPulse": [
       7,
       23,
@@ -67,7 +68,7 @@
       13,
       74,
       32,
-      59
+      67
     ],
     "activeWeeks": 50
   },
@@ -108,6 +109,23 @@
     "method": "max_js_ts",
     "rawJavaScriptBytes": 3875192,
     "rawTypeScriptBytes": 3744749,
-    "source": "public_repository_language_api"
+    "source": "public_repository_language_api",
+    "rawBreakdown": {
+      "JavaScript": 3875192,
+      "TypeScript": 3744749,
+      "Dart": 1846238,
+      "C++": 187921,
+      "Kotlin": 100395,
+      "Python": 83680,
+      "HTML": 26196,
+      "Swift": 16926,
+      "CSS": 15488,
+      "C": 11400,
+      "PLpgSQL": 9784,
+      "Jupyter Notebook": 2862,
+      "Objective-C": 418
+    },
+    "verifiedAt": "2026-12-11T06:40:50.773499+00:00",
+    "fresh": true
   }
 }

@@ -2,7 +2,7 @@
   <rect x="0.6" y="0.6" width="1118.8" height="392.8" rx="14" fill="#FAF7F2" stroke="#C8B7A3" stroke-width="1.2"/>
   <rect x="36" y="24" width="6" height="30" rx="1" fill="#995617"/>
   <text x="56" y="49" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="700" fill="#28231E">LANGUAGE FOOTPRINT</text>
-  <text x="1084" y="47" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="500" fill="#695C4E" letter-spacing="0.5">ADJUSTED CODE VOLUME · MAX(JS, TS)</text>
+  <text x="1084" y="47" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="500" fill="#695C4E" letter-spacing="0.5">PUBLIC CODE · MAX(JS, TS)</text>
   <line x1="36" y1="74" x2="1084" y2="74" stroke="#C8B7A3" stroke-width="1.2"/>
 <desc>JavaScript and TypeScript share a single TypeScript bucket equal to the larger raw byte total, not their sum. Other languages retain their original counts. This is a display heuristic.</desc>
   <rect x="36.00" y="96" width="644.98" height="28" rx="4.00" fill="#E9A54F"/>
