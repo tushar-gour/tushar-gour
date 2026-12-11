@@ -234,21 +234,47 @@ def fetch_live_languages(repositories: dict) -> dict:
             owner = gh_api_request("https://api.github.com/user", language_token)
             if not isinstance(owner, dict) or owner.get("login", "").lower() != USERNAME.lower():
                 raise RuntimeError("PROFILE_LANGUAGE_TOKEN must belong to the profile owner")
-        repos = []
-        page = 1
-        while True:
-            url = (f"https://api.github.com/user/repos?per_page=100&page={page}&affiliation=owner&visibility=all" if private_enabled
-                   else f"https://api.github.com/users/{USERNAME}/repos?per_page=100&page={page}&type=owner")
-            data = gh_api_request(url, language_token)
-            if not isinstance(data, list):
-                raise RuntimeError("Repository enumeration failed")
-            repos.extend(data)
-            if len(data) < 100:
-                break
-            page += 1
+        # Enumerate public repositories independently: a fine-grained token may
+        # expose a different public repository set through /user/repos.
+        def enumerate_repos(endpoint, token):
+            result = {}
+            for page in range(1, 1001):
+                data = gh_api_request(f"{endpoint}&per_page=100&page={page}", token)
+                if not isinstance(data, list):
+                    raise RuntimeError("Repository enumeration failed")
+                if not data:
+                    return list(result.values())
+                for entry in data:
+                    if entry.get("owner", {}).get("login", "").lower() != USERNAME.lower():
+                        raise RuntimeError("Repository listing returned a non-owner repository")
+                    if entry["id"] in result:
+                        raise RuntimeError("Repository pagination returned a duplicate; retry refresh")
+                    result[entry["id"]] = entry
+                if len(data) < 100:
+                    return list(result.values())
+            raise RuntimeError("Repository pagination exceeded safety limit")
 
-        if private_enabled and (len({r["id"] for r in repos}) != repositories["total"] or any(r.get("owner", {}).get("login", "").lower() != USERNAME.lower() for r in repos)):
-            raise RuntimeError("Private language token does not cover all owned repositories")
+        public = enumerate_repos(
+            f"https://api.github.com/users/{USERNAME}/repos?type=owner",
+            READ_TOKEN,
+        )
+        repos = public
+        if private_enabled:
+            private = enumerate_repos(
+                "https://api.github.com/user/repos?affiliation=owner&visibility=private",
+                language_token,
+            )
+            actual_public = len(public)
+            actual_private = len(private)
+            print(f"Repository coverage: public {actual_public}/{repositories['public']}, private {actual_private}/{repositories['private']}")
+            if (actual_public != repositories["public"] or actual_private != repositories["private"]
+                    or any(not r.get("private") for r in private)
+                    or any(r.get("private") for r in public)):
+                raise RuntimeError(
+                    f"Repository coverage mismatch: public {actual_public}/{repositories['public']}, "
+                    f"private {actual_private}/{repositories['private']}. Verify token access to all owned repositories."
+                )
+            repos = public + private
         lang_bytes = {}
         for r in repos:
             if r.get("fork") or r.get("archived"):
@@ -258,8 +284,9 @@ def fetch_live_languages(repositories: dict) -> dict:
                 raise RuntimeError("Missing languages endpoint")
             # Request directly so an empty repository can be distinguished from API failure.
             req = urllib.request.Request(url, headers={"User-Agent": f"{USERNAME}-telemetry-pipeline", "Accept": "application/vnd.github+json"})
-            if language_token:
-                req.add_header("Authorization", f"Bearer {language_token}")
+            repo_token = language_token if r.get("private") else READ_TOKEN
+            if repo_token:
+                req.add_header("Authorization", f"Bearer {repo_token}")
             with urllib.request.urlopen(req, timeout=15) as response:
                 data = json.loads(response.read().decode("utf-8"))
             if not isinstance(data, dict) or any(type(b) is not int or b < 0 for b in data.values()):
