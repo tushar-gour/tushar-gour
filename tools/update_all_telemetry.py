@@ -24,6 +24,7 @@ TOKEN = os.getenv("GITHUB_TOKEN", "").strip()
 
 OWNER_TOKEN = os.getenv("PROFILE_READ_TOKEN", "").strip()
 READ_TOKEN = OWNER_TOKEN or TOKEN
+LANGUAGE_TOKEN = os.getenv("PROFILE_LANGUAGE_TOKEN", "").strip()
 # ─────────────────────────────────────────────────────────────────────────────
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,12 +40,12 @@ SKIP_LANGS = {
     "HCL", "Nix", "Meson",
 }
 
-def gh_api_request(url: str) -> dict | list:
+def gh_api_request(url: str, token=READ_TOKEN) -> dict | list:
     req = urllib.request.Request(url)
     req.add_header("User-Agent", f"{USERNAME}-telemetry-pipeline")
     req.add_header("Accept", "application/vnd.github.v3+json")
-    if READ_TOKEN:
-        req.add_header("Authorization", f"Bearer {READ_TOKEN}")
+    if token:
+        req.add_header("Authorization", f"Bearer {token}")
     try:
         with urllib.request.urlopen(req, timeout=15) as resp:
             return json.loads(resp.read().decode("utf-8"))
@@ -221,14 +222,24 @@ def summarize_language_bytes(lang_bytes):
     }
 
 
-def fetch_live_languages() -> dict:
-    """Read all public owned repositories, retaining the prior adjusted snapshot on API failure."""
+def fetch_live_languages(repositories: dict) -> dict:
+    """Use public repositories by default; opt in to private aggregates with a metadata-only token."""
     print("Fetching live repository languages...")
     try:
+        private_enabled = bool(LANGUAGE_TOKEN)
+        if private_enabled and not repositories.get("fresh"):
+            raise RuntimeError("Private language aggregation requires a verified owner repository total")
+        language_token = LANGUAGE_TOKEN or READ_TOKEN
+        if private_enabled:
+            owner = gh_api_request("https://api.github.com/user", language_token)
+            if not isinstance(owner, dict) or owner.get("login", "").lower() != USERNAME.lower():
+                raise RuntimeError("PROFILE_LANGUAGE_TOKEN must belong to the profile owner")
         repos = []
         page = 1
         while True:
-            data = gh_api_request(f"https://api.github.com/users/{USERNAME}/repos?per_page=100&page={page}&type=owner")
+            url = (f"https://api.github.com/user/repos?per_page=100&page={page}&affiliation=owner&visibility=all" if private_enabled
+                   else f"https://api.github.com/users/{USERNAME}/repos?per_page=100&page={page}&type=owner")
+            data = gh_api_request(url, language_token)
             if not isinstance(data, list):
                 raise RuntimeError("Repository enumeration failed")
             repos.extend(data)
@@ -236,6 +247,8 @@ def fetch_live_languages() -> dict:
                 break
             page += 1
 
+        if private_enabled and (len({r["id"] for r in repos}) != repositories["total"] or any(r.get("owner", {}).get("login", "").lower() != USERNAME.lower() for r in repos)):
+            raise RuntimeError("Private language token does not cover all owned repositories")
         lang_bytes = {}
         for r in repos:
             if r.get("fork") or r.get("archived"):
@@ -245,8 +258,8 @@ def fetch_live_languages() -> dict:
                 raise RuntimeError("Missing languages endpoint")
             # Request directly so an empty repository can be distinguished from API failure.
             req = urllib.request.Request(url, headers={"User-Agent": f"{USERNAME}-telemetry-pipeline", "Accept": "application/vnd.github+json"})
-            if READ_TOKEN:
-                req.add_header("Authorization", f"Bearer {READ_TOKEN}")
+            if language_token:
+                req.add_header("Authorization", f"Bearer {language_token}")
             with urllib.request.urlopen(req, timeout=15) as response:
                 data = json.loads(response.read().decode("utf-8"))
             if not isinstance(data, dict) or any(type(b) is not int or b < 0 for b in data.values()):
@@ -255,12 +268,17 @@ def fetch_live_languages() -> dict:
                 if lang not in SKIP_LANGS:
                     lang_bytes[lang] = lang_bytes.get(lang,0)+b
             time.sleep(0.04)
-        return summarize_language_bytes(lang_bytes)
+        snapshot = summarize_language_bytes(lang_bytes)
+        snapshot["visibility"] = "PUBLIC + PRIVATE" if private_enabled else "PUBLIC"
+        snapshot["source"] = "owner_repository_language_api" if private_enabled else "public_repository_language_api"
+        return snapshot
     except Exception as exc:
         print(f"::warning::Language refresh unavailable; retaining last adjusted snapshot: {exc}", file=sys.stderr)
         previous = json.loads((GENERATED_DIR / "metrics.json").read_text(encoding="utf-8"))["languages"]
         if previous.get("method") != LANGUAGE_METHOD:
             raise RuntimeError("No adjusted language snapshot available") from exc
+        if not LANGUAGE_TOKEN and previous.get("visibility") == "PUBLIC + PRIVATE":
+            raise RuntimeError("Private language publishing disabled; cannot publish prior private snapshot") from exc
         return {**previous, "fresh": False}
 
 # ─── SVG GENERATORS ───────────────────────────────────────────────────────────
@@ -277,7 +295,7 @@ def build_pulse_svg(contrib_data: dict, repositories: dict, is_dark=True):
     y_max = 5 * step
     source = contrib_data.get("source", "unknown")
     parts = [card(438, "ENGINEERING ACTIVITY", "365-DAY SNAPSHOT", p)]
-    parts.append(f"<desc>Repository count verified at {repositories.get('verifiedAt', 'unknown')}; contribution source: {source}.</desc>")
+    parts.append(f"<desc>Repository count source: {repositories.get('source', 'unknown')}; contribution source: {source}.</desc>")
     repo_label = "Total Repositories" if repositories.get("fresh") else "Repositories (cached)"
     for x, value, label in [(36, f'{repositories["total"]:,}', repo_label), (310, f'{contrib_data["total"]:,}', "Contributions"), (580, contrib_data["active_days"], "Active days"), (850, active_weeks, "Active weeks / 52")]:
         parts.extend([text(x,132,value,36,600,p["fg"]), text(x,157,label,15,400,p["muted"])])
@@ -295,11 +313,12 @@ def build_pulse_svg(contrib_data: dict, repositories: dict, is_dark=True):
     parts.extend([text(78,414,"WEEK 01",14,500,p["muted"]),text(1084,414,"WEEK 52",14,500,p["muted"],"end"),"</svg>\n"])
     return "\n".join(parts)
 
-def build_spectrum_svg(languages: list, is_dark=True, fresh=True):
+def build_spectrum_svg(languages: list, is_dark=True, fresh=True, visibility="PUBLIC"):
     p = palette(is_dark)
     total = sum(l["bytes"] for l in languages)
     rows = (len(languages)+1)//2
-    meta = "PUBLIC CODE · MAX(JS, TS)" if fresh else "CACHED PUBLIC CODE · MAX(JS, TS)"
+    scope = "ALL OWNED CODE" if visibility == "PUBLIC + PRIVATE" else "PUBLIC CODE"
+    meta = ("" if fresh else "CACHED ") + scope + " · MAX(JS, TS)"
     parts = [card(166+rows*76,"LANGUAGE FOOTPRINT",meta,p)]
     parts.append("<desc>JavaScript and TypeScript share a single TypeScript bucket equal to the larger raw byte total, not their sum. Other languages retain their original counts. This is a display heuristic.</desc>")
     x = 36
@@ -326,10 +345,9 @@ def main():
     
     # 1. Fetch live metrics
     contrib_data = fetch_live_contributions()
-    language_snapshot = fetch_live_languages()
-    languages = language_snapshot["breakdown"]
-
     repositories = fetch_repository_count()
+    language_snapshot = fetch_live_languages(repositories)
+    languages = language_snapshot["breakdown"]
     total_repos = repositories['total']
     total_contribs = contrib_data["total"]
     active_days = contrib_data["active_days"]
@@ -346,8 +364,8 @@ def main():
     print("Generated pulse-52w-dark.svg & pulse-52w-light.svg")
 
     # 3. Generate Language Footprint Spectrum SVGs
-    spec_dark = build_spectrum_svg(languages, is_dark=True, fresh=language_snapshot.get("fresh", False))
-    spec_light = build_spectrum_svg(languages, is_dark=False, fresh=language_snapshot.get("fresh", False))
+    spec_dark = build_spectrum_svg(languages, is_dark=True, fresh=language_snapshot.get("fresh", False), visibility=language_snapshot.get("visibility", "PUBLIC"))
+    spec_light = build_spectrum_svg(languages, is_dark=False, fresh=language_snapshot.get("fresh", False), visibility=language_snapshot.get("visibility", "PUBLIC"))
 
     (ASSETS_DIR / "domain-spectrum-dark.svg").write_text(spec_dark, encoding="utf-8")
     (ASSETS_DIR / "domain-spectrum-light.svg").write_text(spec_light, encoding="utf-8")
