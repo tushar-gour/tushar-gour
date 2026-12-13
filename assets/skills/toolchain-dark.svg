@@ -354,8 +354,18 @@
       <text class="label" x="0" y="48" font-size="14" fill="#F0E9DD" text-anchor="middle">Python</text>
     </g>
 
-    <!-- C++ (Col 7: 636) -->
+    <!-- FastAPI (Col 7: 636) -->
     <g transform="translate(636, 0)">
+      <svg x="-29" y="-29" width="58" height="58" viewBox="0 0 256 256">
+        <rect width="256" height="256" rx="60" fill="#049789"/>
+<path d="M127.5 41C79.743 41 41 79.743 41 127.5C41 175.257 79.743 214 127.5 214C175.257 214 214 175.257 214 127.5C214 79.743 175.257 41 127.5 41ZM122.993 196.839V142.581H92.8306L136.167 58.1615V112.419H165.203L122.993 196.839Z" fill="white"/>
+      </svg>
+      <rect x="-29" y="-29" width="58" height="58" rx="14" fill="none" stroke="#3C352E" stroke-width="1.3"/>
+      <text class="label" x="0" y="48" font-size="14" fill="#F0E9DD" text-anchor="middle">FastAPI</text>
+    </g>
+
+    <!-- C++ (Col 8: 712) -->
+    <g transform="translate(712, 0)">
       <svg x="-29" y="-29" width="58" height="58" viewBox="0 0 256 256">
         <rect width="256" height="256" fill="#00599C" rx="60"/><path fill="#fff" d="M110.759 210.517C65.1254 210.517 28 173.392 28 127.759C28 82.1254 65.1254 45 110.759 45C140.204 45 167.667 60.8458 182.427 86.3533L146.611 107.079C139.224 94.3111 125.485 86.3793 110.759 86.3793C87.9416 86.3793 69.3793 104.942 69.3793 127.759C69.3793 150.575 87.9416 169.138 110.759 169.138C125.486 169.138 139.225 161.206 146.613 148.436L182.429 169.161C167.669 194.671 140.206 210.517 110.759 210.517Z"/><path fill="#fff" d="M193.517 123.161H184.321V113.965H175.127V123.161H165.931V132.356H175.127V141.552H184.321V132.356H193.517V123.161Z"/><path fill="#fff" d="M228 123.161H218.804V113.965H209.61V123.161H200.414V132.356H209.61V141.552H218.804V132.356H228V123.161Z"/>
       </svg>
@@ -363,8 +373,8 @@
       <text class="label" x="0" y="48" font-size="14" fill="#F0E9DD" text-anchor="middle">C++</text>
     </g>
 
-    <!-- C (Col 8: 712) -->
-    <g transform="translate(712, 0)">
+    <!-- C (Col 9: 788) -->
+    <g transform="translate(788, 0)">
       <svg x="-29" y="-29" width="58" height="58" viewBox="0 0 256 256">
         <rect width="256" height="256" rx="60" fill="#394AAB"/>
 <path d="M134.001 33C169.144 33 199.828 52.0863 216.262 80.4561L216.102 80.183L174.753 103.991C166.607 90.1977 151.672 80.8892 134.54 80.6975L134.001 80.6945C107.875 80.6945 86.6945 101.874 86.6945 127.999C86.6945 136.543 88.9723 144.552 92.9335 151.469C101.088 165.704 116.416 175.306 134.001 175.306C151.693 175.306 167.109 165.582 175.222 151.195L175.025 151.54L216.311 175.458C200.057 203.588 169.794 222.615 135.059 222.994L134.001 223C98.746 223 67.9753 203.796 51.582 175.276C43.5791 161.353 39 145.212 39 127.999C39 75.5334 81.5323 33 134.001 33Z" fill="white"/>
@@ -373,8 +383,8 @@
       <text class="label" x="0" y="48" font-size="14" fill="#F0E9DD" text-anchor="middle">C</text>
     </g>
 
-    <!-- Kotlin (Col 9: 788) -->
-    <g transform="translate(788, 0)">
+    <!-- Kotlin (Col 10: 864) -->
+    <g transform="translate(864, 0)">
       <svg x="-29" y="-29" width="58" height="58" viewBox="0 0 256 256">
         <rect width="256" height="256" rx="60" fill="#242938"/>
 <path d="M218 218H38V38H218L128 128L218 218Z" fill="url(#Kotlin_paint0_linear_7_120)"/>
@@ -390,8 +400,8 @@
       <text class="label" x="0" y="48" font-size="14" fill="#F0E9DD" text-anchor="middle">Kotlin</text>
     </g>
 
-    <!-- Lua (Col 10: 864) -->
-    <g transform="translate(864, 0)">
+    <!-- Lua (Col 11: 940) -->
+    <g transform="translate(940, 0)">
       <svg x="-29" y="-29" width="58" height="58" viewBox="0 0 256 256">
         <rect width="256" height="256" rx="60" fill="#242938"/>
 <!-- Lua Dashed Orbital Path -->
@@ -407,8 +417,8 @@
       <text class="label" x="0" y="48" font-size="14" fill="#F0E9DD" text-anchor="middle">Lua</text>
     </g>
 
-    <!-- JWT (Col 11: 940) -->
-    <g transform="translate(940, 0)">
+    <!-- JWT (Col 12: 1016) -->
+    <g transform="translate(1016, 0)">
       <svg x="-29" y="-29" width="58" height="58" viewBox="0 0 256 256">
         <rect width="256" height="256" rx="60" fill="#242938"/>
 <g transform="translate(128, 128) scale(1.3) translate(-50, -50)">
