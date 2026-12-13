@@ -37,12 +37,13 @@ SKILLS = [
     (2, 1, "Express", "Express", False, "ExpressJS-Dark.svg", "ExpressJS-Light.svg"),
     (2, 2, "SocketIO", "Socket.IO", False, "CUSTOM_SOCKETIO", "CUSTOM_SOCKETIO"),
     (2, 3, "Java", "Java", True, "Java-Dark.svg", "Java-Light.svg"),
-    (2, 4, "Python", "Python", False, "Python-Dark.svg", "Python-Light.svg"),
-    (2, 5, "CPP", "C++", True, "CPP.svg", "CPP.svg"),
-    (2, 6, "C", "C", False, "C.svg", "C.svg"),
-    (2, 7, "Kotlin", "Kotlin", False, "Kotlin-Dark.svg", "Kotlin-Light.svg"),
-    (2, 8, "Lua", "Lua", False, "CUSTOM_LUA", "CUSTOM_LUA"),
-    (2, 9, "JWT", "JWT", False, "CUSTOM_JWT", "CUSTOM_JWT"),
+    (2, 4, "SpringBoot", "Spring\nBoot", True, "CUSTOM_SPRING_BOOT", "CUSTOM_SPRING_BOOT"),
+    (2, 5, "Python", "Python", False, "Python-Dark.svg", "Python-Light.svg"),
+    (2, 6, "CPP", "C++", True, "CPP.svg", "CPP.svg"),
+    (2, 7, "C", "C", False, "C.svg", "C.svg"),
+    (2, 8, "Kotlin", "Kotlin", False, "Kotlin-Dark.svg", "Kotlin-Light.svg"),
+    (2, 9, "Lua", "Lua", False, "CUSTOM_LUA", "CUSTOM_LUA"),
+    (2, 10, "JWT", "JWT", False, "CUSTOM_JWT", "CUSTOM_JWT"),
 
     # ─── Lane 03: DATA & PERSISTENCE (Y=400) ───
     (3, 0, "PostgreSQL", "PostgreSQL", True, "PostgreSQL-Dark.svg", "PostgreSQL-Light.svg"),
@@ -54,6 +55,8 @@ SKILLS = [
     (3, 6, "Drizzle", "Drizzle", False, "CUSTOM_DRIZZLE", "CUSTOM_DRIZZLE"),
     (3, 7, "Supabase", "Supabase", False, "Supabase-Dark.svg", "Supabase-Light.svg"),
     (3, 8, "Firebase", "Firebase", False, "Firebase-Dark.svg", "Firebase-Light.svg"),
+
+    (3, 9, "VectorDB", "VectorDB", True, "CUSTOM_VECTOR_DB", "CUSTOM_VECTOR_DB"),
 
     # ─── Lane 04: CLOUD & DELIVERY (Y=525) ───
     (4, 0, "AWS", "AWS", True, "AWS-Dark.svg", "AWS-Light.svg"),
@@ -90,6 +93,7 @@ SKILLS = [
     (6, 5, "Manus", "Manus", False, "CUSTOM_MANUS", "CUSTOM_MANUS"),
     (6, 6, "MiniMax", "MiniMax", False, "CUSTOM_MINIMAX", "CUSTOM_MINIMAX"),
     (6, 7, "Blackbox", "Blackbox\nAI", False, "CUSTOM_BLACKBOX", "CUSTOM_BLACKBOX"),
+    (6, 8, "RAG", "RAG", True, "CUSTOM_RAG", "CUSTOM_RAG"),
 ]
 
 # 11 aligned columns, 76px pitch; reserve a clear right-side animation runway
@@ -127,6 +131,33 @@ def get_icon_svg(skill_id, filename, is_dark):
   </g>
   <circle cx="0" cy="0" r="19" fill="{cyan}"/>
 </g>'''
+
+    # Spring Boot brand mark (Simple Icons); vector database and RAG are
+    # architectural concepts, so use purpose-built, vendor-neutral glyphs.
+    if filename == "CUSTOM_SPRING_BOOT":
+        return make_badge_from_path("m23.693 10.7058-4.73-8.1844c-.4094-.7106-1.4166-1.2942-2.2402-1.2942H7.2725c-.819 0-1.8308.5836-2.2402 1.2942L.307 10.7058c-.4095.7106-.4095 1.873 0 2.5837l4.7252 8.189c.4094.7107 1.4166 1.2943 2.2402 1.2943h9.455c.819 0 1.826-.5836 2.2402-1.2942l4.7252-8.189c.4095-.7107.4095-1.8732 0-2.5838zM10.9763 5.7547c0-.5365.4377-.9742.9742-.9742s.9742.4377.9742.9742v5.8217c0 .5366-.4377.9742-.9742.9742s-.9742-.4376-.9742-.9742zm.9742 12.4294c-3.6427 0-6.6077-2.965-6.6077-6.6077.0047-2.0896.993-4.0521 2.6685-5.304a.8657.8657 0 0 1 1.2142.1788.8657.8657 0 0 1-.1788 1.2143c-2.1602 1.6048-2.612 4.6592-1.0072 6.8194 1.6049 2.1603 4.6593 2.612 6.8195 1.0072 1.2378-.9177 1.9673-2.372 1.9673-3.9157a4.8972 4.8972 0 0 0-1.9861-3.925c-.386-.2824-.466-.8284-.1836-1.2143.2824-.386.8283-.466 1.2143-.1835 1.6895 1.2471 2.6826 3.2238 2.6873 5.3228 0 3.6474-2.965 6.6077-6.6077 6.6077z", "#6DB33F", bg)
+
+    if filename == "CUSTOM_VECTOR_DB":
+        color = "#48C9B0" if is_dark else "#087F75"
+        return f'''<rect width="256" height="256" rx="60" fill="{bg}"/>
+<g fill="none" stroke="{color}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="105" cy="69" rx="55" ry="22"/>
+  <path d="M50 69V157C50 169 75 179 105 179C121 179 135 176 145 171M50 112C50 124 75 134 105 134C118 134 131 132 141 128"/>
+  <path d="M160 99L198 130L164 174L143 139Z"/>
+  <path d="M160 99L164 174M143 139L198 130"/>
+</g>
+<g fill="{color}"><circle cx="160" cy="99" r="10"/><circle cx="198" cy="130" r="10"/><circle cx="164" cy="174" r="10"/><circle cx="143" cy="139" r="10"/></g>'''
+
+    if filename == "CUSTOM_RAG":
+        color = "#A78BFA" if is_dark else "#7250B5"
+        return f'''<rect width="256" height="256" rx="60" fill="{bg}"/>
+<g fill="none" stroke="{color}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M50 48H108L130 70V130H50Z M108 48V70H130 M69 89H109 M69 109H101"/>
+  <circle cx="112" cy="143" r="28"/>
+  <path d="M132 163L153 184"/>
+  <path d="M154 92H190M179 81L190 92L179 103"/>
+</g>
+<path d="M189 119Q189 148 211 156Q189 164 189 193Q189 164 167 156Q189 148 189 119Z" fill="{color}"/>'''
 
     # AI Tools
     if filename == "CUSTOM_OPENAI":
