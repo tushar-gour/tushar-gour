@@ -1,23 +1,22 @@
 {
-  "generatedAt": "2026-12-12T14:43:02.357340+00:00",
+  "generatedAt": "2026-12-13T05:44:32.862253+00:00",
   "user": "tushar-gour",
   "repositories": {
-    "total": 105,
-    "public": 52,
-    "private": 53,
+    "total": 103,
+    "public": 62,
+    "private": 41,
     "visibility": "PUBLIC + PRIVATE",
     "source": "owner_api",
-    "verifiedAt": "2026-12-12T14:43:01.556990+00:00",
+    "verifiedAt": "2026-12-13T05:44:30.925029+00:00",
     "fresh": true
   },
   "contributions": {
     "source": "github_graphql",
     "total365": 3462,
-    "activeDays": 245,
+    "activeDays": 241,
     "peakWeek": 227,
-    "currentWeek": 72,
+    "currentWeek": 0,
     "weeklyPulse": [
-      7,
       23,
       47,
       7,
@@ -68,9 +67,10 @@
       13,
       74,
       32,
-      72
+      72,
+      0
     ],
-    "activeWeeks": 50
+    "activeWeeks": 49
   },
   "languages": {
     "totalBytes": 6176500,
