@@ -39,11 +39,12 @@ SKILLS = [
     (2, 3, "Java", "Java", True, "Java-Dark.svg", "Java-Light.svg"),
     (2, 4, "SpringBoot", "Spring\nBoot", True, "CUSTOM_SPRING_BOOT", "CUSTOM_SPRING_BOOT"),
     (2, 5, "Python", "Python", False, "Python-Dark.svg", "Python-Light.svg"),
-    (2, 6, "CPP", "C++", True, "CPP.svg", "CPP.svg"),
-    (2, 7, "C", "C", False, "C.svg", "C.svg"),
-    (2, 8, "Kotlin", "Kotlin", False, "Kotlin-Dark.svg", "Kotlin-Light.svg"),
-    (2, 9, "Lua", "Lua", False, "CUSTOM_LUA", "CUSTOM_LUA"),
-    (2, 10, "JWT", "JWT", False, "CUSTOM_JWT", "CUSTOM_JWT"),
+    (2, 6, "FastAPI", "FastAPI", False, "CUSTOM_FASTAPI", "CUSTOM_FASTAPI"),
+    (2, 7, "CPP", "C++", True, "CPP.svg", "CPP.svg"),
+    (2, 8, "C", "C", False, "C.svg", "C.svg"),
+    (2, 9, "Kotlin", "Kotlin", False, "Kotlin-Dark.svg", "Kotlin-Light.svg"),
+    (2, 10, "Lua", "Lua", False, "CUSTOM_LUA", "CUSTOM_LUA"),
+    (2, 11, "JWT", "JWT", False, "CUSTOM_JWT", "CUSTOM_JWT"),
 
     # ─── Lane 03: DATA & PERSISTENCE (Y=400) ───
     (3, 0, "PostgreSQL", "PostgreSQL", True, "PostgreSQL-Dark.svg", "PostgreSQL-Light.svg"),
@@ -96,8 +97,8 @@ SKILLS = [
     (6, 8, "RAG", "RAG", True, "CUSTOM_RAG", "CUSTOM_RAG"),
 ]
 
-# 11 aligned columns, 76px pitch; reserve a clear right-side animation runway
-COL_X = [180, 256, 332, 408, 484, 560, 636, 712, 788, 864, 940]
+# 12 aligned columns, 76px pitch; final column retains clearance to the lane terminal
+COL_X = [180, 256, 332, 408, 484, 560, 636, 712, 788, 864, 940, 1016]
 LANE_Y = {1: 150, 2: 275, 3: 400, 4: 525, 5: 650, 6: 775}
 
 # Category labels
@@ -131,6 +132,11 @@ def get_icon_svg(skill_id, filename, is_dark):
   </g>
   <circle cx="0" cy="0" r="19" fill="{cyan}"/>
 </g>'''
+
+    if filename == "CUSTOM_FASTAPI":
+        # FastAPI mark from skill-icons, embedded to avoid a runtime download.
+        return '''<rect width="256" height="256" rx="60" fill="#049789"/>
+<path d="M127.5 41C79.743 41 41 79.743 41 127.5C41 175.257 79.743 214 127.5 214C175.257 214 214 175.257 214 127.5C214 79.743 175.257 41 127.5 41ZM122.993 196.839V142.581H92.8306L136.167 58.1615V112.419H165.203L122.993 196.839Z" fill="white"/>'''
 
     # Spring Boot brand mark (Simple Icons); vector database and RAG are
     # architectural concepts, so use purpose-built, vendor-neutral glyphs.
