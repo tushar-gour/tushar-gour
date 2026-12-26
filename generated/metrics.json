@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T14:52:10.587127+00:00",
+  "generatedAt": "2026-12-26T19:17:58.023395+00:00",
   "user": "tushar-gour",
   "repositories": {
     "total": 104,
@@ -7,17 +7,16 @@
     "private": 42,
     "visibility": "PUBLIC + PRIVATE",
     "source": "owner_api",
-    "verifiedAt": "2026-12-26T14:52:09.744123+00:00",
+    "verifiedAt": "2026-12-26T19:17:57.092842+00:00",
     "fresh": true
   },
   "contributions": {
     "source": "github_graphql",
     "total365": 3444,
-    "activeDays": 241,
+    "activeDays": 235,
     "peakWeek": 227,
     "currentWeek": 0,
     "weeklyPulse": [
-      47,
       7,
       5,
       30,
@@ -68,9 +67,10 @@
       32,
       72,
       18,
+      0,
       0
     ],
-    "activeWeeks": 49
+    "activeWeeks": 48
   },
   "languages": {
     "totalBytes": 6176500,
